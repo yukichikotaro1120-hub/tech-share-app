@@ -1,16 +1,153 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# TechShare
 
-Currently, two official plugins are available:
+## アプリの概要
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+TechShareは、プログラミングに関する技術記事を投稿・閲覧・編集・削除・検索できるWebアプリです。
 
-## React Compiler
+プログラミングを学習している人が、学んだことを記録したり、エラーの解決方法や技術に関する知識を他の人と共有したりすることを目的としています。
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## デモURL
 
-## Expanding the ESLint configuration
+https://tech-share-app-mauve.vercel.app
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 主な機能
+
+- 記事一覧の表示
+- 記事詳細の表示
+- 記事の新規投稿
+- 記事の編集・削除
+- ログイン・ログアウト（簡易認証）
+- タイトル・本文の検索
+- Markdownのリアルタイムプレビュー
+- 投稿者に応じた編集・削除ボタンの表示制御
+
+## 技術スタック
+
+| 使用技術 | 使用目的 |
+| --- | --- |
+| JavaScript | アプリの処理の実装 |
+| React | UI・コンポーネントの作成 |
+| Vite | 開発環境の構築・ビルド |
+| Tailwind CSS | デザイン・レイアウトの設定 |
+| React Router | ページ遷移 |
+| React Markdown | Markdown形式の記事の表示 |
+| json-server | API・記事データの管理 |
+| Docker | 開発環境の構築 |
+| Git・GitHub | ソースコード・変更履歴の管理 |
+| Vercel | フロントエンドの公開 |
+| Render | バックエンドの公開 |
+
+### 技術の選定理由
+
+#### React
+
+画面をコンポーネントごとに分けて作成できるため、ファイルごとの役割や修正箇所が分かりやすいと感じました。また、講義で学んだReactの知識を実際のアプリ開発で活用するために使用しました。
+
+#### Tailwind CSS
+
+JSXに直接クラス名を記述してデザインを設定できるため、CSSファイルとJSXファイルを行き来する手間を減らせる点が便利だと感じました。
+
+#### json-server
+
+バックエンドを一から構築する必要がなく、フロントエンドの開発やAPI通信の学習に集中できるため使用しました。
+
+また、db.jsonで記事データを直接確認できるため、記事の投稿・編集・削除によるデータの変化を理解しやすいと感じました。
+
+## 工夫したポイント
+
+### 検索機能の使いやすさ
+
+大文字・小文字を区別せずに検索できるようにすることで、利用者が文字の違いを気にせず検索できるようにしました。
+
+また、タイトルだけでなく本文も検索対象とすることで、気になるキーワードから自分の求めている記事を見つけやすくなると感じました。
+
+### 画面の使いやすさ
+
+検索欄が画面上部に配置されているため、すぐに記事を検索できます。
+
+また、ログインや記事を書くボタンの位置が分かりやすく、編集・削除ボタンが色分けされていることで、それぞれの操作を区別しやすいと感じました。
+
+## 開発で難しかったこと
+
+初めて使用する技術が多く、コードの意味や処理の流れ、開発環境の構築、デプロイなど、開発全体を通して難しさを感じました。
+
+講義の解説に沿って実装を進めましたが、エラーが発生した際や、解説だけでは理解できなかった際には、AIを活用しました。
+
+エラーが発生する原因や、変更したコードが反映されない理由などを一つずつ確認し、疑問を解消しながら理解を深めました。
+
+単にエラーを解決するだけでなく、なぜそのような問題が発生したのかを理解することを意識して取り組みました。
+
+## セットアップ手順
+
+### 必要な環境
+
+- Node.js 24
+- npm
+- Git
+
+開発時はDockerを使用しています。
+
+### 1. リポジトリの取得
+
+```bash
+git clone https://github.com/yukichikotaro1120-hub/tech-share-app.git
+cd tech-share-app
+```
+
+### 2. 必要なパッケージのインストール
+
+```bash
+npm install
+```
+
+### 3. 環境変数の設定
+
+プロジェクトのルートディレクトリに.envファイルを作成し、以下を記述します。
+
+```env
+VITE_API_URL=http://localhost:3000
+```
+
+### 4. バックエンドの起動
+
+```bash
+npm run server
+```
+
+### 5. フロントエンドの起動
+
+別のターミナルを開き、以下のコマンドを実行します。
+
+```bash
+npm run dev
+```
+
+### 6. ブラウザでアクセス
+
+http://localhost:5173/
+
+## 開発を通じて学んだこと
+
+今回の開発を通じて、Webアプリがどのような仕組みで動いているのかを少しずつ理解できるようになりました。
+
+また、開発からインターネット上への公開まで、一連の流れを経験することができました。
+
+まだ十分に理解できていない技術や処理もあるため、今後も繰り返し学習し、自分の力で実装できるように理解を深めていきたいです。
+
+## 今後追加したい機能
+
+- カテゴリー・タグ機能  
+  技術の種類ごとに記事を分類し、目的の記事を探しやすくする。
+
+- お気に入り機能  
+  気になる記事を保存し、後から読み返せるようにする。
+
+- コメント機能  
+  記事に対して質問や意見を投稿し、利用者同士で知識を共有できるようにする。
+
+- 並び替え機能  
+  投稿日などを基準に記事を並び替えられるようにする。
+
+- 下書き保存機能  
+  作成途中の記事を保存し、後から編集を再開できるようにする。
