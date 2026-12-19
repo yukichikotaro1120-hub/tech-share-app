@@ -10,7 +10,7 @@ export default function Home() {
 
     // APIから記事を全件取得する
     useEffect(() => {
-        fetch("http://localhost:3000/articles")
+        fetch(`${import.meta.env.VITE_API_URL}/articles`)
             .then((res) => res.json())
             .then((data) => setArticles(data))
             .catch((error) => console.error(error));
